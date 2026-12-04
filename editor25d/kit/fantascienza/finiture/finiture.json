@@ -1,0 +1,15 @@
+{
+ "nota": "Generato da editor25d/officina/prepara-finiture-fantascienza.py dalle mappe CC0 del kit; nessun download.",
+ "texture": {
+  "pannello": "disegnato qui (acciaio spazzolato e rilievi), nessuna fonte esterna",
+  "lamiera_usura": "da lamiera",
+  "lamiera_bruciato": "da lamiera",
+  "piastre_usura": "da piastre",
+  "piastre_bruciato": "da piastre",
+  "metallo_usura": "da metallo",
+  "pannello_usura": "da pannello",
+  "pannello_bruciato": "da pannello",
+  "pannello_vernice": "da pannello"
+ },
+ "byte_totali": 699042
+}

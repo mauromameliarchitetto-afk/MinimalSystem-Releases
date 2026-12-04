@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Rete: la cornice legge i file del pacchetto (kit, moduli) e, per gli asset fuori dall'app, solo l'archivio dello
+     Storage (bucket asset-25d, kit/asset/consegna.js; l'indirizzo lo dà l'app). I dati e le credenziali restano all'app.
+     connect-src ammette lo Storage dello stack LOCALE (http://127.0.0.1:54321, prove); scripts/build-www.js lo toglie
+     dal pacchetto dell'app. Quello del progetto vero,
+     https://gaoaipykiavweeeziwnd.supabase.co, è ammesso dal 25/11 (L4.4 approvato dall'autore): finché il bucket
+     asset-25d non è caricato sul live gli asset dell'archivio restano «da scaricare» e le superfici hanno il materiale
+     di base. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-LTVnIbNqltu4K5l8SJ4T6iJ9IV5SP4O/LBtNUXpr4n0='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://gaoaipykiavweeeziwnd.supabase.co http://127.0.0.1:54321; connect-src 'self' blob: data: https://gaoaipykiavweeeziwnd.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Visore ed editor 3D — Role Makers</title>
+<!-- Cornice del visore e dell'editor dentro l'app (js/mappa-25d.js): la pagina dell'app ha una CSP che non ammette
+     l'importmap di three.js, questa cornice della stessa origine sì. Codice in app-visore.js. -->
+<style>
+  html, body { margin: 0; height: 100%; background: #07090c; color: #e8eef6; font: 13px/1.4 system-ui, -apple-system, Segoe UI, sans-serif; overflow: hidden; }
+  #vista { position: fixed; inset: 0; touch-action: none; }
+  /* il disegno resta grande quanto il riquadro anche su schermi a densità 2-3 (telefoni): senza, si vedeva un angolo ingrandito e i tocchi cadevano altrove */
+  #vista canvas { display: block; width: 100%; height: 100%; }
+  .riq { position: fixed; background: rgba(14,18,24,.92); border: 1px solid #2a3442; border-radius: 10px; padding: 8px 10px; }
+  /* --sb/--sr/--sl: fasce di sistema del telefono mandate dall'app (messaggio «fasce»). Il dock si allunga sotto i tasti di
+     Android con il suo colore, come nelle app native; i comandi restano sopra (autore, 27/11: margini sottili, niente bande). */
+  :root { --barra: 52px; --sb: 0px; --sr: 0px; --sl: 0px; --fondo: calc(var(--barra) + var(--sb)); }
+  /* contenitore: sale dal basso sopra la barra delle icone, alto al più il 42 %, il contenuto scorre dentro */
+  #comandi { position: fixed; left: var(--sl); right: var(--sr); bottom: var(--fondo); max-height: 42%; display: flex; flex-direction: column; z-index: 5;
+    background: rgba(14,18,24,.96); border: 1px solid #2a3442; border-bottom: 0; border-radius: 12px 12px 0 0; }
+  #comandi.chiuso { display: none; }
+  #comandi .testa { display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; border-bottom: 1px solid #2a3442; }
+  #comandi .testa b { flex: none; color: #e8eef6; font: 600 13px system-ui; }
+  /* i livelli vanno a capo invece di finire tagliati al bordo («Soppalco di co…», 27/11) */
+  #livelli { flex: 1; display: flex; flex-wrap: wrap; min-width: 0; }
+  #livelli button { flex: none; font-size: 12px; padding: 3px 8px; }
+  #apri { flex: none; width: 32px; height: 32px; padding: 0; border-radius: 50%; }
+  #comandi .corpo { overflow: auto; padding: 2px 8px 8px; overscroll-behavior: contain; }
+  /* un solo scorrimento nel contenitore: la griglia degli asset che scorreva da sola dentro il corpo che scorre tagliava le
+     ultime righe sul telefono (autore, 27/11: «non si vedono materiali in coda») */
+  #comandi #m-griglia, #comandi #m-selettore #m-griglia { max-height: none; overflow: visible; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+  /* barra delle icone, sempre in basso */
+  #schede { position: fixed; left: 0; right: 0; bottom: 0; height: var(--fondo); box-sizing: border-box; padding: 0 var(--sr) var(--sb) var(--sl); display: flex; z-index: 6; background: #0e1218; border-top: 1px solid #2a3442; }
+  #schede button { flex: 1; margin: 0; padding: 4px 0; border: 0; border-radius: 0; background: none; color: #9fb2c8; font-size: 11px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  #schede button.attivo { color: #46dcff; }
+  #schede svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+  @media (min-width: 760px) { #comandi, #scheda { left: 50%; right: auto; transform: translateX(-50%); width: min(720px, calc(100% - 16px)); } }
+  h2 { font-size: 11px; margin: 8px 0 3px; color: #9fb2c8; text-transform: uppercase; letter-spacing: .05em; }
+  select, input { box-sizing: border-box; width: 100%; margin: 2px 0; background: #1a212b; color: #e8eef6; border: 1px solid #344152; border-radius: 6px; padding: 4px; font: inherit; }
+  input[type=checkbox] { width: auto; }
+  label { display: block; margin: 3px 0; color: #c8d4e2; }
+  button { background: #1d2632; color: #e8eef6; border: 1px solid #344152; border-radius: 6px; padding: 4px 8px; cursor: pointer; font: inherit; }
+  button.attivo { border-color: #46dcff; color: #46dcff; }
+  #livelli button { margin: 2px 3px 2px 0; }
+  /* strumenti in una griglia di caselle uguali, non tasti di larghezze diverse (autore, 26/11) */
+  #strumenti { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding-top: 4px; }
+  #strumenti[hidden] { display: none; }
+  @media (min-width: 760px) { #strumenti { grid-template-columns: repeat(8, 1fr); } }
+  /* tessere: icona o anteprima sopra, nome sotto (come la Library di Twinmotion) */
+  .tessera { margin: 0; padding: 6px 4px 5px; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; font-size: 11px; line-height: 1.15; text-align: center; }
+  .tessera svg { width: 26px; height: 26px; fill: none; stroke: #c8d4e2; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  .tessera img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; }
+  #su { flex: none; width: 32px; height: 32px; padding: 0; border-radius: 50%; font-size: 22px; line-height: 1; }
+  .riga { display: flex; gap: 4px; margin-top: 6px; } .riga > * { flex: 1; } .riga[hidden] { display: none; }
+  .griglia2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6px; }
+  .guida, .piccolo { color: #9fb2c8; font-size: 11px; margin: 4px 0; }
+  .zona { border: 1px solid #2a3442; border-radius: 8px; padding: 5px; margin: 5px 0; }
+  /* scheda della casella: un contenitore anche lei, nello stesso posto (sopra quello aperto) */
+  #scheda { left: var(--sl); right: var(--sr); bottom: var(--fondo); max-height: 42%; overflow: auto; display: none; z-index: 7; border-radius: 12px 12px 0 0; border-bottom: 0; }
+  @media (orientation: landscape) and (max-height: 520px) { /* in orizzontale il 42 % è troppo poco */ #comandi, #scheda { max-height: 58%; } }
+  /* schermi larghi: la scheda centrata come il contenitore (la regola sopra le rimetteva left: 0 e la mezza larghezza finiva fuori a sinistra) */
+  @media (min-width: 760px) { #scheda { left: 50%; right: auto; } }
+  #scheda .chiudi { float: right; margin: -2px -4px 4px 8px; min-width: 32px; min-height: 32px; }
+  /* telefono: la scheda in basso a tutta larghezza e più bassa, per lasciare libera la mappa */
+  #scheda .el { margin: 4px 0; } #scheda select { width: auto; } #scheda button { padding: 1px 6px; }
+  #esito { color: #ffd38a; font-size: 12px; margin-top: 6px; }
+  #esito:empty { display: none; }   /* vuoto non occupa una riga in fondo al contenitore (27/11) */
+  /* suggerimento di Demolisci (autore, 28/11): sopra la barra, finché il martello è acceso */
+  #suggerimento { left: calc(8px + var(--sl)); right: calc(8px + var(--sr)); bottom: calc(var(--fondo) + 8px); font-size: 13px; color: #ffd38a; z-index: 6; }
+  #scheda .demolisci { float: right; display: inline-flex; align-items: center; gap: 4px; margin: -2px 4px 4px 0; min-height: 32px; padding: 2px 8px; color: #ffb38a; }
+  #scheda .demolisci svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+  #stato { left: calc(8px + var(--sl)); bottom: calc(var(--fondo) + 8px); font-size: 11px; color: #9fb2c8; }
+  /* in alto: in basso coprirebbe le caselle vicine al bordo dello schermo */
+  /* comandi della mossa: sopra la scheda della casella (sono l'azione da fare adesso) */
+  #mossa { left: 50%; transform: translateX(-50%); bottom: calc(var(--fondo) + 8px); display: none; max-width: min(720px, calc(100% - 24px)); max-height: 40%; overflow: auto; z-index: 8; }
+  /* telefono: i comandi della mossa in basso, così non coprono il pannello della mappa (livelli) in alto */
+  #mossa button { margin-left: 6px; } #mossa .riga-mossa { margin: 3px 0; } #mossa .azioni button { margin: 2px 6px 2px 0; } #mossa select { width: auto; } #mossa .no { color: #ffd38a; }
+  /* selettore degli asset: pulsanti grandi per il dito, miniature caricate quando entrano nella griglia */
+  .cataloghi button { margin: 2px 3px 2px 0; padding: 4px 6px; }
+  #m-griglia { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; max-height: 300px; overflow: auto; margin: 4px 0; overscroll-behavior: contain; }
+  #m-griglia button { position: relative; padding: 2px; min-height: 48px; display: flex; flex-direction: column; align-items: stretch; font-size: 10px; line-height: 1.15; text-align: center; }
+  #m-griglia img, #m-griglia .vuota { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; background: #1a212b; margin-bottom: 2px; }
+  #m-griglia button[disabled] { opacity: .45; cursor: not-allowed; }
+  #m-griglia i { display: none; }
+  #m-griglia .da-scaricare i { display: block; position: absolute; top: 3px; left: 3px; font: 600 9px system-ui; font-style: normal; background: rgba(0,0,0,.75); color: #ffd38a; padding: 1px 3px; border-radius: 3px; }
+  #m-come { margin-top: 8px; color: #c8d4e2; font-size: 12px; } #m-come summary { cursor: pointer; color: #46dcff; padding: 4px 0; } #m-come p { margin: 6px 0; }
+  @media (pointer: coarse) { #m-come .solo-tastiera { display: none; } }
+  #gizmo { position: fixed; right: calc(6px + var(--sr)); top: 6px; display: flex; flex-direction: column; gap: 5px; z-index: 3; }
+  #gizmo button { width: 38px; height: 38px; padding: 0; border-radius: 50%; background: rgba(14,18,24,.84); display: flex; align-items: center; justify-content: center; }
+  /* telefono in orizzontale: in colonna i sei tasti non ci stanno e l'ultimo finiva sotto la barra in basso (27/11) */
+  @media (orientation: landscape) and (max-height: 520px) { #gizmo { flex-direction: row; } }
+  #gizmo svg { width: 20px; height: 20px; fill: none; stroke: #e8eef6; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  #m-anteprima { left: 50%; top: 8px; transform: translateX(-50%); display: flex; gap: 8px; z-index: 8; }
+  #m-anteprima[hidden], #zona-barra[hidden] { display: none; }
+  #zona-barra { left: 50%; top: 8px; transform: translateX(-50%); display: flex; gap: 8px; z-index: 8; }
+  #zona-barra button { min-width: 96px; min-height: 40px; }
+  #opzioni #m-famiglia { display: none; }   /* in Costruisci la famiglia è quella scelta */
+  #m-anteprima button { min-width: 96px; min-height: 40px; }
+  body:has(#m-anteprima:not([hidden])) #scheda { display: none !important; }
+  /* un contenitore alla volta: aperto un contenitore, i comandi della mossa aspettano che si chiuda */
+  body:has(#comandi:not(.chiuso)) #mossa { display: none !important; }
+  /* selettore degli asset compatto (autore, 26/11: «enorme») */
+  #m-selettore .cataloghi { display: flex; overflow-x: auto; white-space: nowrap; }
+  #m-selettore .cataloghi button { font-size: 11px; padding: 3px 6px; flex: none; }
+  #m-selettore #m-griglia { grid-template-columns: repeat(4, 1fr); max-height: 210px; }
+  #m-selettore #m-griglia button { min-height: 40px; font-size: 9px; }
+  /* in Costruisci il bersaglio lo decide lo strumento */
+  #opzioni #m-bersaglio { display: none; }
+  body.sola-lettura [data-solo-modifica], body.sola-lettura #schede [data-scheda=costruisci], body.sola-lettura #schede [data-scheda=livelli], body.sola-lettura #schede [data-scheda=maglia] { display: none; }
+  /* scontro (autore, 27/11): l'editor lascia il posto al combattimento. Decisioni dell'autore del 27/11 sera:
+     - in basso, a tutta larghezza, la barra dei volti in ordine di turno (tocco = sceglie la pedina; tenuto premuto = «Apri scheda»);
+       bordo del ritratto nel colore del personaggio, lo stesso della pedina; durante il turno il glow sostituisce il bordo
+       (ciano il gruppo, arancione gli avversari); glow ciano del Boost sul ritratto, come sulla pedina del tabellone;
+     - sopra la barra, a sinistra, la finestra dei comandi con le icone dell'autore (stretta, senza nome in testa); su PC il
+       passaggio del puntatore mette la voce in grassetto col bordo ciano e la freccia;
+     - in alto la striscia del turno (Turno di …, quarti residui) e le richieste del momento;
+     - «Muovi qui» solo dopo il tocco su una casella, in una bolla sotto la casella col costo; toccando un'altra casella si corregge;
+     - finestre a vetro scuro semitrasparente. */
+  [data-solo-scontro], #volti, #foglio { display: none; }
+  body.in-scontro { --barra: 78px; --fondo: calc(var(--barra) + var(--sb)); --vetro: rgba(12,14,18,.62); --vetro-bordo: rgba(247,249,250,.18); --ciano: #33D6E8; --arancio: #FF7A33; }
+  body.in-scontro #schede, body.in-scontro #m-come, body.in-scontro #annulla, body.in-scontro #ripeti { display: none !important; }
+  body.in-scontro #gizmo { gap: 4px; }
+  body.in-scontro #gizmo button { width: 32px; height: 32px; }
+  body.in-scontro #gizmo svg { width: 17px; height: 17px; }
+  body.in-scontro #gizmo [data-solo-scontro] { display: flex; }
+  body.in-scontro #gizmo .liv-passo { display: none; }
+  .vetro { background: var(--vetro); border: 1px solid var(--vetro-bordo); border-radius: 10px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 6px 18px rgba(0,0,0,.45); color: #F2F1ED; }
+  /* barra dei volti */
+  body.in-scontro #volti { position: fixed; left: 0; right: 0; bottom: 0; height: var(--fondo); box-sizing: border-box; z-index: 6; display: flex; gap: 10px;
+    padding: 7px calc(10px + var(--sr)) calc(5px + var(--sb)) calc(10px + var(--sl)); background: var(--vetro); border-top: 1px solid var(--vetro-bordo);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); overflow-x: auto; overscroll-behavior: contain; scrollbar-width: none; -webkit-touch-callout: none; user-select: none; }
+  #volti .volto { flex: none; width: 54px; margin: 0; padding: 0; border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; color: #F2F1ED; }
+  .esagono { position: relative; width: 44px; height: 48px; flex: none; --col: #9CA0A8; --gl: var(--ciano); }
+  .esagono::before { content: ""; position: absolute; inset: 0; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); background: var(--col); }
+  .esagono .faccia { position: absolute; inset: 3px; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); background: #2A2E35 center / cover no-repeat;
+    display: flex; align-items: center; justify-content: center; font: 700 18px Rajdhani, system-ui, sans-serif; color: #F2F1ED; filter: saturate(.7); }
+  .esagono .glow { position: absolute; inset: 3px; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); opacity: 0; pointer-events: none;
+    background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.95) 0%, rgba(51,214,232,.9) 22%, rgba(51,214,232,.55) 48%, rgba(51,214,232,0) 78%), repeating-conic-gradient(from 0deg at 50% 45%, rgba(255,255,255,.4) 0deg 3deg, rgba(51,214,232,0) 3deg 26deg);
+    background-blend-mode: screen; transition: opacity .4s ease; }
+  .turno .esagono::before { background: #fff; }
+  .turno .esagono { animation: turno-glow 1.6s ease-in-out infinite; }
+  .turno .esagono .faccia, .boost .esagono .faccia { filter: saturate(1); }
+  .boost .esagono .glow { opacity: .85; animation: boost-pulsa 2.4s ease-in-out infinite; }
+  @keyframes turno-glow { 0%, 100% { filter: drop-shadow(0 0 3px var(--gl)) drop-shadow(0 0 1px var(--gl)); } 50% { filter: drop-shadow(0 0 9px var(--gl)) drop-shadow(0 0 3px var(--gl)); } }
+  @keyframes boost-pulsa { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .turno .esagono, .boost .esagono .glow { animation: none; } }
+  #volti .fuori { opacity: .5; }
+  #volti .nome { max-width: 56px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+  #volti .pv { width: 40px; height: 3px; border-radius: 999px; background: rgba(255,255,255,.16); overflow: hidden; }
+  #volti .pv b { display: block; height: 100%; background: var(--arancio); }
+  #volti .scelto .nome { text-decoration: underline; text-underline-offset: 2px; }
+  /* «Apri scheda»: tenendo premuto un volto sale dal basso */
+  body.in-scontro #foglio:not([hidden]) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; align-items: center; gap: 12px; border-radius: 14px 14px 0 0;
+    padding: 16px calc(14px + var(--sr)) calc(14px + var(--sb)) calc(14px + var(--sl)); animation: sale .2s ease-out; }
+  #foglio::before { content: ""; position: absolute; left: 50%; top: 6px; width: 36px; height: 4px; margin-left: -18px; border-radius: 4px; background: rgba(255,255,255,.3); }
+  #foglio .nome { flex: 1; font: 700 15px Rajdhani, system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #foglio button { font: 600 13px Inter, system-ui, sans-serif; border-radius: 8px; padding: 9px 14px; border: 1px solid var(--arancio); background: var(--arancio); color: #14161A; }
+  #foglio #foglio-chiudi { background: rgba(255,255,255,.08); border-color: transparent; color: #F2F1ED; padding: 9px 12px; }
+  @keyframes sale { from { transform: translateY(100%); } to { transform: none; } }
+  /* mossa: contenitore a tutto schermo che non prende i tocchi; dentro striscia, comandi e bolla */
+  body.in-scontro #mossa { display: block !important; position: fixed; inset: 0; transform: none; max-width: none; max-height: none; padding: 0; margin: 0; background: none; border: 0; box-shadow: none; overflow: visible; pointer-events: none; z-index: 8; }
+  body.in-scontro #mossa > * { pointer-events: auto; }
+  body.in-scontro #mossa:empty { display: none !important; }
+  #mossa .striscia { position: fixed; top: 6px; left: calc(6px + var(--sl)); right: calc(44px + var(--sr)); max-height: 40%; overflow: auto; padding: 5px 9px; font-size: 12.5px; }
+  #mossa .striscia:empty { display: none; }
+  #mossa .turno-di { display: flex; gap: 6px; align-items: baseline; }
+  #mossa .turno-di .quarti { margin-left: auto; color: #B8BCC4; font-size: 11.5px; white-space: nowrap; }
+  #mossa .riga-mossa { margin: 2px 0 0; color: #DDE1E6; }
+  #mossa .striscia button, #mossa .bolla button { font: 600 12px Inter, system-ui, sans-serif; border: 1px solid transparent; background: rgba(255,255,255,.1); color: #F2F1ED; border-radius: 7px; padding: 4px 9px; margin: 3px 4px 0 0; }
+  #mossa .striscia button#mossa-attacca, #mossa .striscia button#mossa-conferma-bersagli, #mossa .striscia button[data-risolvi], #mossa .striscia button#mossa-percezione, #mossa .striscia button#mossa-tira,
+  #mossa .bolla #mossa-ok { background: var(--arancio); color: #14161A; }
+  #mossa select { width: auto; max-width: 100%; font: inherit; color: #F2F1ED; background: rgba(255,255,255,.08); border: 1px solid var(--vetro-bordo); border-radius: 6px; padding: 2px 4px; }
+  #mossa .no { color: #ffd38a; }
+  #mossa .comandi-turno { position: fixed; left: calc(6px + var(--sl)); bottom: calc(var(--fondo) + 8px); width: 150px; padding: 6px; display: flex; flex-direction: column; gap: 4px;
+    max-height: calc(100% - var(--fondo) - 170px); overflow-y: auto; scrollbar-width: none; scroll-snap-type: y mandatory; scroll-padding: 6px; }
+  #mossa .comandi-turno button { scroll-snap-align: start; display: flex; align-items: center; gap: 10px; height: 31px; flex: none; margin: 0; padding: 0 9px; border: 1px solid transparent; border-radius: 8px;
+    background: rgba(255,255,255,.07); color: #F2F1ED; font: 13.5px Inter, system-ui, sans-serif; text-align: left; cursor: pointer; }
+  #mossa .comandi-turno button img, #mossa .comandi-turno button .vu { width: 18px; height: 18px; flex: none; text-align: center; line-height: 18px; }
+  #mossa .comandi-turno button::after { content: "›"; margin-left: auto; opacity: 0; color: var(--ciano); font-size: 15px; }
+  #mossa .comandi-turno button:hover:not(:disabled), #mossa .comandi-turno button:focus-visible { font-weight: 700; background: rgba(51,214,232,.12); border-color: rgba(51,214,232,.85); }
+  #mossa .comandi-turno button:hover:not(:disabled)::after, #mossa .comandi-turno button:focus-visible::after { opacity: 1; }
+  #mossa .comandi-turno button[data-comando=passa] { background: var(--arancio); color: #14161A; font-weight: 600; }
+  #mossa .comandi-turno button:disabled { opacity: .45; cursor: not-allowed; }
+  body.pannello-aperto #mossa .comandi-turno, body.con-scheda #mossa .comandi-turno { display: none; }
+  #mossa .bolla { position: fixed; transform: translate(-50%, 16px); padding: 4px 5px 4px 9px; display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; }
+  #mossa .bolla::before { content: ""; position: absolute; left: 50%; top: -7px; margin-left: -7px; border: 7px solid transparent; border-top: 0; border-bottom-color: var(--vetro-bordo); }
+  #mossa .bolla button { margin: 0; }
+  /* telefono in orizzontale: la striscia a sinistra, i tasti della vista in riga a destra */
+  @media (orientation: landscape) and (max-height: 520px) {
+    #mossa .striscia { right: auto; width: min(46%, 420px); }
+    #mossa .comandi-turno { max-height: calc(100% - var(--fondo) - 70px); }
+  }
+</style>
+<script type="importmap">{ "imports": { "three": "../js/vendor/three/three.module.min.js" } }</script>
+<script type="module" src="./app-visore.js"></script>
+</head>
+<body>
+<div id="vista"></div>
+<!-- contenitori (autore, 26/11, come gli editor di modellazione): una barra di icone in basso; ognuna apre il suo contenitore,
+     che sale dal basso a tutta larghezza con in testa il nome, i livelli e ✕. Chiuso, la mappa resta libera. -->
+<div id="comandi" class="chiuso">
+  <div class="testa"><button id="su" hidden aria-label="Indietro di un livello">‹</button><b id="titolo-sezione">Vista</b><div id="livelli" aria-label="Livello"></div><button id="apri" aria-label="Chiudi il contenitore">✕</button></div>
+  <div class="corpo">
+  <section data-sezione="vista">
+    <h2>Grafica</h2>
+    <!-- voci da app-visore.js (vociQualita): Automatica, Alta, Media, Telefono, Essenziale; la scelta resta sul dispositivo -->
+    <label>Qualità <select id="qualita" title="Qualità della grafica: cambia nitidezza ed effetti, non i materiali"></select></label>
+    <!-- resa: sempre volumetrica; la semplice resta solo come ripiego automatico se la volumetrica non parte -->
+    <select id="resa" hidden><option value="volumetrica">volumetrica</option><option value="attuale">semplice</option></select>
+  </section>
+  <section data-sezione="costruisci" hidden>
+    <div id="strumenti"></div>
+    <div id="opzioni"></div>
+  </section>
+  <!-- maglia (autore, 28/11): colonne × righe del livello scelto in alto; le caselle aggiunte nascono vuote -->
+  <section data-sezione="maglia" hidden>
+    <h2>Maglia del livello <span id="mg-titolo"></span></h2>
+    <div class="griglia2"><label>Colonne <input id="mg-cols" type="number" min="1" max="150" step="1" inputmode="numeric"></label><label>Righe <input id="mg-rows" type="number" min="1" max="150" step="1" inputmode="numeric"></label></div>
+    <p class="guida">Al massimo 150 × 150. Le caselle aggiunte sono vuote: le riempi con Costruisci › Pavimenti. Se la riduci, quello che resta fuori si perde.</p>
+    <button id="mg-applica" style="width:100%">Applica</button>
+  </section>
+  <section data-sezione="livelli" hidden>
+    <h2>Livello <span id="lf-titolo"></span></h2>
+    <label>Nome <input id="lf-label"></label>
+    <div class="griglia2">
+      <label>Colonne <input id="lf-cols" type="number" min="1" max="150" step="1"></label><label>Righe <input id="lf-rows" type="number" min="1" max="150" step="1"></label>
+      <label>Spostamento colonne <input id="lf-dx" type="number" step="1"></label><label>Spostamento righe <input id="lf-dy" type="number" step="1"></label>
+      <label>Quota della base <input id="lf-z" type="number" step="0.05"></label><label>Altezza <input id="lf-h" type="number" min="0.05" step="0.05"></label>
+    </div>
+    <p class="guida" id="lf-metri"></p>
+    <label>Pavimento di serie <select id="lf-pav"></select></label>
+    <button id="lf-applica" style="width:100%">Applica al livello</button>
+    <div class="riga"><button id="lf-sopra">+ Livello sopra</button><button id="lf-sotto">+ Livello sotto</button></div>
+    <div class="riga"><button id="lf-rimuovi">Rimuovi questo livello</button></div>
+  </section>
+  <section data-sezione="finitura" hidden>
+    <h2>Finitura della mappa</h2>
+    <select id="preset" title="Combinazioni di serie" data-solo-modifica></select>
+    <select id="materiali" title="Materiali"></select>
+    <select id="conservazione" title="Stato di conservazione"></select>
+    <select id="luce" title="Illuminazione"></select>
+    <h2>Zone</h2><div id="zone"></div>
+    <button id="zona-nuova" data-solo-modifica style="width:100%">+ Nuova zona</button>
+  </section>
+  <!-- selettore degli asset (autore, 26/11: gli asset sono il contenuto dei menù di Costruisci): app-visore.js lo mette
+       sotto lo strumento scelto; quando nessuno strumento ne ha, aspetta qui nascosto -->
+  <div id="m-casa" hidden>
+      <div id="m-selettore">
+      <select id="m-bersaglio" aria-label="Che cosa cambiare"></select>
+      <div id="m-cataloghi" class="cataloghi" aria-label="Catalogo"></div>
+      <div class="riga"><select id="m-famiglia" aria-label="Famiglia"></select><input id="m-cerca" type="search" placeholder="Cerca per nome" aria-label="Cerca un asset per nome"></div>
+      <div class="piccolo"><span id="m-scelta"></span> · <span id="m-conta"></span></div>
+      <div id="m-griglia" role="listbox" aria-label="Asset"></div>
+      </div>
+  </div>
+  <section data-sezione="vista-guida">
+    <div>
+      <!-- l'unica guida dell'editor (autore, 26/11): niente testi sparsi nel pannello; i tasti solo dove c'è una tastiera -->
+      <details id="m-come">
+        <summary>Come usare l'editor</summary>
+        <p><b>Vista.</b> Un dito ruota la mappa, due dita ingrandiscono e spostano. I comandi in alto a destra la girano, la inquadrano intera o la mostrano dall'alto.</p>
+        <p><b>Salvare.</b> «Salva bozza» salva la mappa, «Salva con nome» ne fa una nuova con il nome che scegli, «Elimina modifiche» torna all'ultimo salvataggio. Per pubblicarla usa «Pubblica» nel menù delle mappe.</p>
+        <p><b>Costruire.</b> In «Costruisci» scegli la sezione, poi l'elemento, e tocca la casella; muri, porte, finestre e parapetti si mettono toccando vicino al lato. Un secondo tocco nello stesso punto toglie l'elemento. Senza strumento il tocco mostra la casella: ritocca lo strumento attivo per spegnerlo. «Annulla» e «Ripeti» correggono.</p>
+        <p><b>Pavimenti.</b> Pavimento mette il pavimento su una casella vuota; sullo stesso tipo lo toglie e la casella resta vuota (sul piano più basso è il bordo della mappa, sopra un altro piano un buco).</p>
+        <p><b>Passaggi.</b> Collegano i livelli. Scala: tocca la partenza e la scala arriva da sola alla casella accanto sul piano di sopra (o di sotto, se sopra non c'è un piano). Scale a pioli, rampe e arrampicate: tocca la partenza, cambia livello con ▲ o ▼ sulla destra e tocca l'arrivo. Ascensore: una fermata per piano, poi «Crea l'ascensore». Botola: il primo tocco la mette, poi scegli il piano di sotto e tocca l'arrivo. Il costo di ogni passaggio lo fissano le regole.</p>
+        <p><b>Copertura.</b> Tocca dal piano di sotto le caselle da coprire: diventano il pavimento del piano di sopra. «Copertura trasparente» lascia vedere sotto; come il pavimento trasparente si può distruggere.</p>
+        <p><b>Vetrata.</b> Strumento Finestra, forma «Continua»: tocca i lati di seguito, poi «Crea la vetrata».</p>
+        <p><b>Maglia.</b> Una mappa nuova è vuota: si vede solo la maglia delle caselle. In «Maglia» scrivi colonne e righe (per esempio 4 × 4) e premi «Applica»; poi metti i pavimenti con Costruisci › Pavimenti.</p>
+        <p><b>Demolisci.</b> Premi il martello nella barra e tocca la mappa: ogni tocco toglie una cosa dalla casella (prima muro, porta o finestra sul lato più vicino, poi oggetti, passaggi, lampada e copertura, per ultimo il pavimento). Ritocca il martello per smettere. Lo stesso tasto c'è nella scheda di una casella, accanto alla ✕.</p>
+        <p><b>Livelli.</b> In «Livelli» cambi misure e altezza e aggiungi piani sopra o sotto. Se riduci la griglia, quello che resta fuori si perde.</p>
+        <p><b>Finitura e zone.</b> In «Finitura» scegli materiali, conservazione e luce della mappa. «Nuova zona» usa la finitura scelta: tocca le caselle e premi «Applica».</p>
+        <p><b>Asset.</b> Scelto l'elemento, sotto compaiono le anteprime dei suoi asset: scegli quello che vuoi e tocca la mappa. Toccando un elemento che c'è già con un aspetto diverso, gli cambi aspetto; con lo stesso, lo togli. «Da scaricare»: si scarica la prima volta che serve e resta sul dispositivo. Asset e finiture cambiano solo l'aspetto, mai movimento, visuale o regole.</p>
+        <p class="solo-tastiera"><b>Tastiera.</b> Ctrl+Z / Ctrl+Y annulla e ripeti, Pag↑ / Pag↓ cambia livello, F inquadra tutto, Esc deseleziona.</p>
+      </details>
+    </div>
+  </section>
+  <div id="esito"></div>
+  </div>
+</div>
+<nav id="schede" aria-label="Contenitori dell'editor">
+  <button data-scheda="vista" class="attivo"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista</span></button>
+  <button data-scheda="costruisci"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="6"/><rect x="13" y="4" width="8" height="6"/><rect x="8" y="14" width="8" height="6"/></svg><span>Costruisci</span></button>
+  <button data-scheda="livelli"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Livelli</span></button>
+  <button data-scheda="finitura"><svg viewBox="0 0 24 24"><path d="M4 20c4 0 5-3 5-5l2-2 3 3-2 2c-2 0-5 1-5 5"/><path d="M11 13l8-8 2 2-8 8"/></svg><span>Finitura</span></button>
+  <button data-scheda="maglia"><svg viewBox="0 0 24 24"><path d="M7.6 3.5L11.5 5.75V10.25L7.6 12.5L3.7 10.25V5.75Z"/><path d="M15.4 3.5L19.3 5.75V10.25L15.4 12.5L11.5 10.25V5.75Z"/><path d="M11.5 10.25L15.4 12.5V17L11.5 19.25L7.6 17V12.5Z"/></svg><span>Maglia</span></button>
+  <button data-azione="demolisci" data-solo-modifica><svg viewBox="0 0 24 24"><path d="M10.5 7L14 3.5l6.5 6.5-3.5 3.5z"/><path d="M12.2 10.8l1.5 1.5-8.6 8.6a1.06 1.06 0 0 1-1.5-1.5z"/></svg><span>Demolisci</span></button>
+</nav>
+<!-- scontro: i personaggi in scena, in ordine di turno -->
+<nav id="volti" aria-label="Personaggi in scena"></nav>
+<div id="foglio" class="vetro" hidden><span class="esagono"><span class="faccia"></span></span><span class="nome"></span><button id="foglio-apri">Apri scheda</button><button id="foglio-chiudi" aria-label="Chiudi">✕</button></div>
+<div id="scheda" class="riq"></div>
+<div id="suggerimento" class="riq" hidden></div>
+<!-- comando della vista sulla mappa (autore, 26/11): ruota, inquadra tutta, dall'alto; anche negli scontri, per ogni giocatore -->
+<div id="gizmo" aria-label="Vista della mappa">
+  <button id="cam-sx" title="Ruota a sinistra" aria-label="Ruota a sinistra"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/></svg></button>
+  <button id="cam-dx" title="Ruota a destra" aria-label="Ruota a destra"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4h-4"/></svg></button>
+  <button id="cam-tutto" title="Tutta la mappa" aria-label="Tutta la mappa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  <!-- nello scontro, senza le schede dell'editor: piani e qualità della grafica -->
+  <button id="cam-vista" data-solo-scontro title="Piani e grafica" aria-label="Piani e grafica"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <button id="cam-alto" title="Dall'alto" aria-label="Vista dall'alto"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/><path d="M5 12h14M12 5v14"/></svg></button>
+  <!-- livello sopra e sotto con un tocco (autore, 2/12), nell'editor e nella vista; nello scontro ci sono i piani di «Piani e grafica» -->
+  <button id="liv-su" class="liv-passo" title="Livello sopra (Pag su)" aria-label="Livello sopra"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button id="liv-giu" class="liv-passo" title="Livello sotto (Pag giù)" aria-label="Livello sotto"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  <!-- annulla e ripeti sempre a portata, sulla mappa (solo nell'editor) -->
+  <button id="annulla" data-solo-modifica title="Annulla" aria-label="Annulla"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+  <button id="ripeti" data-solo-modifica title="Ripeti" aria-label="Ripeti"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+</div>
+<!-- zona: si toccano le caselle, poi «Applica» -->
+<div id="zona-barra" class="riq" hidden><button id="zona-applica">Applica</button><button id="zona-annulla">Annulla</button></div>
+<!-- anteprima di un asset: Conferma e Annulla sopra la mappa, non in fondo al pannello -->
+<div id="m-anteprima" class="riq" hidden><button id="m-conferma">Conferma</button><button id="m-annulla">Annulla</button></div>
+<div id="mossa" class="riq" role="status" aria-live="polite"></div>
+<div id="stato" class="riq">In attesa della mappa…</div>
+</body>
+</html>

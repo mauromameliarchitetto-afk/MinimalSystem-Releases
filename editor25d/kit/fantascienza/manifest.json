@@ -1,0 +1,100 @@
+{
+ "stile": "fantascienza",
+ "nota": "Generato da editor25d/officina/prepara-kit-fantascienza.py; provenienza in editor25d/officina/PROVENIENZA_ASSET.md",
+ "materiali": {
+  "piastre": {
+   "fonte": "https://ambientcg.com/view?id=MetalPlates017A",
+   "licenza": "CC0 1.0 (ambientCG)",
+   "pacchetto": "MetalPlates017A_1K-JPG.zip",
+   "byte": 184625
+  },
+  "lamiera": {
+   "fonte": "https://ambientcg.com/view?id=DiamondPlate008C",
+   "licenza": "CC0 1.0 (ambientCG)",
+   "pacchetto": "DiamondPlate008C_1K-JPG.zip",
+   "byte": 183402
+  },
+  "passerella": {
+   "fonte": "https://ambientcg.com/view?id=MetalWalkway013",
+   "licenza": "CC0 1.0 (ambientCG)",
+   "pacchetto": "MetalWalkway013_1K-JPG.zip",
+   "opacita": true,
+   "byte": 241017
+  },
+  "metallo": {
+   "fonte": "https://polyhaven.com/a/metal_plate",
+   "licenza": "CC0 (Poly Haven)",
+   "pacchetto": "3 JPG 1k",
+   "byte": 171256
+  }
+ },
+ "modelli": {
+  "k-container": {
+   "file": "modelli/kenney/container.glb",
+   "altezza_m": 0.9,
+   "fonte": "https://kenney.nl/assets/space-station-kit",
+   "licenza": "CC0 1.0 (Kenney, License.txt)"
+  },
+  "k-container-tall": {
+   "file": "modelli/kenney/container-tall.glb",
+   "altezza_m": 1.6,
+   "fonte": "https://kenney.nl/assets/space-station-kit",
+   "licenza": "CC0 1.0 (Kenney, License.txt)"
+  },
+  "k-container-wide": {
+   "file": "modelli/kenney/container-wide.glb",
+   "altezza_m": 0.9,
+   "fonte": "https://kenney.nl/assets/space-station-kit",
+   "licenza": "CC0 1.0 (Kenney, License.txt)"
+  },
+  "k-computer-wide": {
+   "file": "modelli/kenney/computer-wide.glb",
+   "altezza_m": 1.0,
+   "fonte": "https://kenney.nl/assets/space-station-kit",
+   "licenza": "CC0 1.0 (Kenney, License.txt)"
+  },
+  "k-computer-system": {
+   "file": "modelli/kenney/computer-system.glb",
+   "altezza_m": 1.4,
+   "fonte": "https://kenney.nl/assets/space-station-kit",
+   "licenza": "CC0 1.0 (Kenney, License.txt)"
+  },
+  "k-display-wall-wide": {
+   "file": "modelli/kenney/display-wall-wide.glb",
+   "altezza_m": 1.0,
+   "fonte": "https://kenney.nl/assets/space-station-kit",
+   "licenza": "CC0 1.0 (Kenney, License.txt)"
+  },
+  "k-table-display": {
+   "file": "modelli/kenney/table-display.glb",
+   "altezza_m": 0.9,
+   "fonte": "https://kenney.nl/assets/space-station-kit",
+   "licenza": "CC0 1.0 (Kenney, License.txt)"
+  },
+  "k-pipe": {
+   "file": "modelli/kenney/pipe.glb",
+   "altezza_m": 1.0,
+   "fonte": "https://kenney.nl/assets/space-station-kit",
+   "licenza": "CC0 1.0 (Kenney, License.txt)"
+  },
+  "ph-barrel_03": {
+   "file": "modelli/polyhaven/barrel_03/barrel_03.gltf",
+   "altezza_m": 1.0,
+   "fonte": "https://polyhaven.com/a/barrel_03",
+   "licenza": "CC0 (Poly Haven)"
+  },
+  "ph-utility_box_02": {
+   "file": "modelli/polyhaven/utility_box_02/utility_box_02.gltf",
+   "altezza_m": 1.2,
+   "fonte": "https://polyhaven.com/a/utility_box_02",
+   "licenza": "CC0 (Poly Haven)"
+  },
+  "ph-modular_industrial_pipes_01": {
+   "file": "modelli/polyhaven/modular_industrial_pipes_01/modular_industrial_pipes_01.gltf",
+   "altezza_m": null,
+   "fonte": "https://polyhaven.com/a/modular_industrial_pipes_01",
+   "licenza": "CC0 (Poly Haven)"
+  }
+ },
+ "byte_totali": 2260084
+}
