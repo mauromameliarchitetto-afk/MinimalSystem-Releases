@@ -1,0 +1,57 @@
+/* Repertorio unico delle icone degli equipaggiamenti (js/icone-equip.js). Solo variabili del tema A+. */
+:root{--rm-qual:var(--ap-bronzo-chiaro,#D6C08F);--rm-qual-vuoto:var(--ap-bronzo-scuro,#6F5C3B);}
+.rm-sagoma{flex:none;display:block;object-fit:contain;}
+.rm-sagoma-generica{color:var(--ap-avorio-2,#C3BCAD);fill:none;stroke:currentColor;stroke-width:1.5;opacity:.75;padding:4px;box-sizing:border-box;}
+/* qualità: tre posizioni fisse, rombi da 7 px (D3) */
+.rm-qual{display:inline-flex;gap:3px;align-items:center;vertical-align:middle;}
+.rm-qual i{width:7px;height:7px;transform:rotate(45deg) scale(.86);border:1.2px solid var(--rm-qual-vuoto);box-sizing:border-box;}
+.rm-qual i.on{background:var(--rm-qual);border-color:var(--rm-qual);}
+/* taglia: lettera in casella, piccola e secondaria (D5) */
+.rm-taglia{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 3px;border:1px solid #383B41;border-radius:4px;font:600 10.5px/1 var(--font-title,Rajdhani),sans-serif;color:var(--ap-avorio-2,#C3BCAD);text-decoration:none;box-sizing:border-box;}
+.rm-ind{display:inline-block;vertical-align:middle;flex:none;opacity:.92;}
+.rm-atk{display:inline-flex;align-items:baseline;gap:1px;font-variant-numeric:tabular-nums;}
+.rm-atk .fis{color:var(--ap-arancio,#FF7A33);}
+.rm-atk .mag{color:var(--ap-ciano,#33D6E8);}
+.rm-atk .rm-piu{color:var(--ap-muto,#8F8C85);font-size:.85em;}
+.rm-sc,.rm-dif{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums;}
+.rm-sc b{font:600 11px var(--font-title,Rajdhani),sans-serif;letter-spacing:.04em;color:var(--ap-avorio-2,#C3BCAD);}
+.rm-sc>span:last-child{color:var(--ap-avorio,#ECE5D6);font-size:12px;}
+.rm-tacche{display:inline-flex;gap:2px;}
+.rm-tacche i{width:5px;height:9px;border-radius:1px;background:var(--ap-grafite,#2B2E34);}
+.rm-tacche i.on{background:var(--ap-bronzo,#B39865);}
+/* riga di indicatori riusabile: forma + nome + indicatori (Emporio, scheda, Zaino, Sacchetto) */
+.rm-pezzo{display:flex;align-items:center;gap:10px;min-width:0;}
+.rm-pezzo-ico{position:relative;flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:radial-gradient(circle at 50% 45%,var(--ap-s3,#22252B),var(--ap-s1,#15171B) 75%);border:1px solid #2C2F35;}
+.rm-pezzo-ind{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ap-avorio-2,#C3BCAD);}
+/* selettore della forma */
+.rm-forme-finestra{width:min(560px,96vw);max-height:88vh;padding:0;border:1px solid #2C2F35;border-radius:12px;background:var(--ap-s1,#15171B);color:var(--ap-avorio,#ECE5D6);}
+.rm-forme-finestra::backdrop{background:rgba(0,0,0,.6);}
+.rm-forme-testa{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 0 16px;}
+.rm-forme-testa h2{font:600 18px var(--font-title,Rajdhani),sans-serif;margin:0;}
+.rm-forme-nota{margin:2px 16px 8px;font-size:12px;color:var(--ap-muto,#8F8C85);}
+.rm-forme-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px;padding:0 12px 8px;max-height:60vh;overflow:auto;}
+.rm-forma-opz{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:84px;padding:8px 4px;border:1px solid #2C2F35;border-radius:8px;background:var(--ap-s2,#1B1D22);color:inherit;font-size:11px;line-height:1.2;text-align:center;cursor:pointer;}
+.rm-forma-opz:hover{border-color:var(--ap-bronzo-scuro,#6F5C3B);}
+.rm-forma-opz.on{border-color:var(--ap-bronzo,#B39865);box-shadow:inset 0 0 0 1px var(--ap-bronzo,#B39865);}
+.rm-forma-opz.fuori{opacity:.6;}
+.rm-forma-opz:focus-visible{outline:2px solid var(--ap-bronzo,#B39865);outline-offset:2px;}
+.rm-forme-piede{display:flex;gap:8px;justify-content:flex-end;padding:4px 12px 12px;}
+.rm-forme-piede:empty{display:none;}
+/* pulsante della forma negli editor: la sagoma attuale è il pulsante (44 px) */
+.rm-forma-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 10px 4px 4px;border:1px solid #2C2F35;border-radius:8px;background:var(--ap-s2,#1B1D22);color:var(--ap-avorio-2,#C3BCAD);font-size:12.5px;cursor:pointer;}
+.rm-forma-btn:focus-visible{outline:2px solid var(--ap-bronzo,#B39865);outline-offset:2px;}
+/* integrazione nella scheda del personaggio (PG e PNG), Zaino, bottino e scontro: la stessa sagoma, cambiano solo le misure */
+.slot-riepilogo.con-ico{grid-template-columns:48px minmax(0,1fr) auto auto;grid-template-areas:"ico nome stato freccia" "ico sintesi sintesi freccia" "ico valori valori freccia";}
+.sr-ico{grid-area:ico;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:radial-gradient(circle at 50% 45%,var(--ap-s3,#22252B),transparent 75%);}
+.slot-riepilogo .sr-sintesi{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.slot-forma{display:flex;align-items:center;gap:8px;margin:0 0 8px;}
+.zaino-slot .zaino-sagoma{width:70%;height:70%;}
+.equip-detail-testa{display:flex;align-items:center;gap:12px;margin:0 0 10px;}
+.equip-detail-testa .rm-sagoma{border-radius:12px;background:radial-gradient(circle at 50% 42%,var(--ap-s3,#22252B),var(--ap-s1,#15171B) 78%);}
+.cmb-sagoma{display:inline-block;vertical-align:middle;margin:-4px 6px -4px 0;}
+.ap-acquisito .rm-sagoma{margin:0 auto;}
+/* Sacchetto e inventario (js/inventario.js, js/sacchetto-oggetti.js) */
+.inventory-art .rm-sagoma,.sac-ico .rm-sagoma{margin:auto;}
+.sac-testa{display:flex;align-items:center;gap:10px;}
+.sac-ico{flex:none;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:radial-gradient(circle at 50% 45%,var(--ap-s3,#22252B),transparent 75%);}
+.cv-equip-nome{display:inline-flex;align-items:center;gap:8px;}

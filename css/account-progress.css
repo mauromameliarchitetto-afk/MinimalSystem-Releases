@@ -1,0 +1,68 @@
+.account-progress-identity{display:flex;align-items:center;gap:14px;margin-bottom:18px}.account-progress-identity small{color:var(--text-muted,#a0a4aa)}.account-progress-identity h2{margin:2px 0;font-family:var(--font-title);font-size:28px;letter-spacing:.6px}.account-progress-avatar{display:grid;place-items:center;border:1px solid #ef6b213f;background:#ef6b2112;color:#f38743;width:54px;height:54px;border-radius:14px;font:700 28px var(--font-title)}.account-progress-tabs{padding:0!important}.account-progress-tabs .tab-btn{flex:1;padding:12px 5px}.account-progress-body{padding:18px 0}.achievement-summary{display:flex;align-items:center;justify-content:space-between;padding:20px;border:1px solid #ef6b2138;border-radius:12px;background:linear-gradient(120deg,#ef6b2112,transparent)}.achievement-summary strong{font:700 44px var(--font-title);display:block}.achievement-summary strong small{font-size:24px;color:#92989e}.achievement-summary span{font-size:14px;color:#b4b7ba}.achievement-icon{width:36px;height:36px;flex-shrink:0;color:#e58a4e}.achievement-summary>.achievement-icon{width:60px;height:60px;opacity:.7}.account-verified-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.account-verified-stats>div{padding:14px;border-radius:10px;background:#ffffff06;border:1px solid #ffffff10;display:flex;flex-direction:column;gap:4px}.account-verified-stats b{font:700 25px var(--font-title)}.account-verified-stats span{font-size:12px;color:#a6acb3}.account-progress-body h3{font:700 20px var(--font-title);margin:24px 0 12px}.achievement-recent{display:flex;align-items:center;width:100%;gap:12px;text-align:left;color:inherit;background:#ffffff04;border:1px solid #ffffff10;border-radius:10px;padding:14px;margin-bottom:8px;cursor:pointer}.achievement-recent>span:first-of-type{display:flex;flex-direction:column;gap:4px;flex:1}.achievement-recent small{font-size:12px;color:#9fa6ad}.achievement-state{font-size:12px;color:#e9aa78;line-height:1.4}.account-bag-link{width:100%;margin-top:16px;border:1px solid #ffffff24;background:#202329;color:inherit;border-radius:10px;padding:16px;text-align:left;font:600 16px var(--font-body);cursor:pointer}.account-bag-link span{float:right;color:#f27a31}.account-progress-filters .inventory-filters{margin:0 0 10px}.achievement-role-filter{display:flex;align-items:center;justify-content:flex-end;gap:10px;color:#aeb4ba;font-size:13px}.achievement-role-filter select{background:#202329;color:#eee;border:1px solid #555;border-radius:7px;padding:6px}.achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.achievement-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;border:1px solid #ffffff16;border-radius:12px;background:#1e2126;color:inherit;text-align:left;cursor:pointer;font-family:var(--font-body);min-width:0}.achievement-card.acquired{border-color:#ed752b77;background:linear-gradient(140deg,#ed752b12,#202328)}.achievement-card b{font:700 20px var(--font-title);line-height:1.2}.achievement-card>span:not(.inventory-type){font-size:13px;line-height:1.5;color:#b7bdc4}.achievement-card .achievement-state{margin-top:auto}.achievement-detail{padding-top:20px}.achievement-detail>.achievement-icon{width:64px;height:64px;display:block;margin-bottom:18px}.achievement-detail h2{font:700 30px var(--font-title);margin:6px 0 12px}.achievement-detail p{line-height:1.65}.achievement-detail dl{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;padding:18px 0;font-size:13px}.achievement-detail dt{color:#9da5ae}.achievement-detail dd{margin:0}.achievement-reward{padding:18px;border:1px solid #e8793b55;border-radius:12px;background:#e8793b08}.achievement-reward p{font-size:14px;color:#b8bec5}.account-progress-empty{padding:24px 14px;text-align:center;color:#a6adb6;line-height:1.6}.account-progress-empty p{font-size:13px}.account-progress-dialog{color:var(--text,#eceef0);background:#17191e;border:1px solid #484d56;border-radius:16px;max-width:620px;width:calc(100% - 24px);max-height:90dvh;padding:22px;box-sizing:border-box}.account-progress-dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}.account-progress-dialog>[data-progress-close]{position:absolute;top:12px;right:12px;z-index:1}.account-progress-content{max-height:calc(90dvh - 48px);overflow-y:auto;padding-right:4px}.account-profile-link{background:none;border:0;padding:0;color:inherit;text-align:left;font:inherit;text-decoration:underline;text-decoration-color:#ed752b77;text-underline-offset:4px;cursor:pointer}.account-progress-body button:focus-visible,.account-profile-link:focus-visible{outline:2px solid #ff9a55;outline-offset:3px}#account-progress-root{padding:18px 0 0}#account-existing-controls{margin-top:12px}#account-existing-controls>summary{padding:16px 0;cursor:pointer;font:700 20px var(--font-title)}@media(min-width:800px){#account-progress-root .achievement-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:370px){.achievement-grid{grid-template-columns:1fr}.achievement-recent{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){.account-progress-dialog{scroll-behavior:auto}}
+
+/* Revisione v4 (autore, 1/12/2026): Account e Traguardi compatti — riepilogo in una fascia, traguardi in righe */
+.account-progress-identity{gap:12px;margin-bottom:12px}
+.account-progress-identity small{color:var(--oro-v4);font:600 11px var(--font-title);text-transform:uppercase;letter-spacing:.1em}
+.account-progress-identity h2{font-size:23px;letter-spacing:.2px}
+.account-progress-avatar{width:42px;height:42px;border-radius:8px;font-size:21px;border-color:var(--oro-v4);background:#B3986514;color:var(--oro-v4)}
+.account-progress-tabs .tab-btn{flex:none;padding:7px 11px}
+.account-progress-body{padding:12px 0}
+.account-progress-body h3{font-size:18px;margin:18px 0 6px;display:flex;align-items:center;gap:8px}
+.account-progress-body h3::before{content:"";width:3px;height:15px;border-radius:2px;background:var(--oro-v4)}
+.achievement-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;padding:10px 0;border:0;border-top:1px solid var(--bordo-pannello-v4);border-bottom:1px solid var(--bordo-pannello-v4);border-radius:0;background:none}
+.achievement-summary>div{padding:0 10px;border-left:1px solid var(--bordo-pannello-v4);min-width:0}
+.achievement-summary>div:first-child{padding-left:0;border-left:0}
+.achievement-summary strong{font-size:24px;line-height:1.1}
+.achievement-summary strong small{font-size:14px;color:var(--testo-secondario-dark)}
+.achievement-summary span{display:block;margin-top:3px;font-size:11.5px;line-height:1.35;color:var(--testo-secondario-dark-2)}
+.achievement-icon{width:22px;height:22px;color:var(--oro-v4)}
+.achievement-recent{background:none;border:0;border-bottom:1px solid var(--bordo-pannello-v4);border-radius:0;padding:10px 0;margin:0}
+.achievement-recent b{font:600 15px var(--font-body)}
+.achievement-state{font-size:11.5px;color:var(--oro-v4)}
+.account-bag-link{margin-top:14px;background:var(--pannello-v4);border:1px solid var(--bordo-pannello-v4);border-radius:var(--radius);padding:11px 13px;font-size:14px}
+.account-bag-link span{color:var(--oro-v4)}
+.achievement-role-filter select{background:var(--antracite-1);border-color:var(--bordo-scuro)}
+.achievement-grid,#account-progress-root .achievement-grid{grid-template-columns:1fr;gap:0}
+.achievement-card,.achievement-card.acquired{display:grid;grid-template-columns:24px minmax(0,1fr) auto;column-gap:10px;row-gap:2px;align-items:start;padding:10px 0;border:0;border-bottom:1px solid var(--bordo-pannello-v4);border-radius:0;background:none}
+.achievement-card>.achievement-icon{grid-row:1/span 3;margin-top:2px}
+.achievement-card>.inventory-type{grid-column:2;grid-row:1}
+.achievement-card>b{grid-column:2;font:600 15px/1.3 var(--font-body)}
+.achievement-card>span:not(.inventory-type){grid-column:2;font-size:12.5px}
+.achievement-card>.achievement-state{grid-column:3;grid-row:1;margin:0;padding:2px 6px;border:1px solid #B3986566;border-radius:5px;white-space:nowrap}
+.achievement-detail{padding-top:12px}
+.achievement-detail>.achievement-icon{width:34px;height:34px;margin-bottom:10px}
+.achievement-detail h2{font-size:23px;margin:4px 0 8px}
+.achievement-detail dl{padding:12px 0;gap:8px}
+.achievement-reward{padding:12px 13px;border-radius:var(--radius)}
+
+/* v6 (2/12/2026): collezione dei traguardi — medaglia accesa o spenta, anello della collezione, premio */
+.v5 .achievement-icon{color:#6E737B}
+.v5 .achievement-icon.acceso{color:var(--oro-v4);filter:drop-shadow(0 0 6px rgba(179,152,101,.45))}
+.achievement-hero{display:flex;align-items:center;gap:16px;padding:16px;margin-bottom:14px;border:1px solid rgba(179,152,101,.35);border-radius:var(--radius);background:radial-gradient(130% 120% at 0% 0%,rgba(179,152,101,.14),transparent 55%),#1E2126;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.achievement-hero small{display:block;font:600 11.5px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--testo-secondario-dark-2)}
+.achievement-hero b{display:block;margin-top:2px;font:700 20px var(--font-title);color:var(--testo-primario-dark)}
+.achievement-hero p{margin:2px 0 0;font-size:13.5px;color:var(--testo-secondario-dark)}
+.achievement-ring-box{position:relative;flex:none;width:80px;height:80px}
+.achievement-ring{width:80px;height:80px;transform:rotate(-90deg)}
+.achievement-ring circle{fill:none;stroke-width:7}
+.achievement-ring .fondo{stroke:#2A2E35}
+.achievement-ring .pieno{stroke:var(--oro-v4);stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(179,152,101,.5))}
+.achievement-ring-box>span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 13px var(--font-body);color:var(--testo-secondario-dark)}
+.achievement-ring-box>span b{font:700 24px var(--font-title);color:var(--testo-primario-dark);margin-right:1px}
+.achievement-premio{display:inline-flex;align-self:flex-start;margin-top:4px;padding:2px 8px;border-radius:999px;font:600 11.5px var(--font-body);color:var(--testo-secondario-dark);border:1px dashed #4A4F58}
+.achievement-premio.pronto{color:#14161A;background:var(--oro-v4);border:1px solid var(--oro-v4)}
+.v5 .achievement-card{position:relative;gap:8px}
+.v5 .achievement-card:not(.acquired){opacity:.82}
+.v5 .achievement-card:not(.acquired) b{color:#C9C7C1}
+.v5 .achievement-card.acquired{border-color:rgba(179,152,101,.5);background:radial-gradient(120% 100% at 0% 0%,rgba(179,152,101,.13),transparent 60%),#1E2126;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.v5 .achievement-card.acquired .achievement-state{color:var(--oro-v4)}
+.v5 .achievement-detail.acquired>.achievement-icon{width:84px;height:84px}
+@media (min-width:900px){
+  .v5 #account-progress-root .achievement-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .v5 #account-progress-root .achievement-card{padding:16px;border:1px solid #3A3F47;border-radius:var(--radius);flex-direction:column;align-items:flex-start}
+}
+.v5 .achievement-card,.v5 .achievement-card.acquired{padding:12px;margin-bottom:8px;border:1px solid #2E3239;border-radius:var(--radius-sm)}
+.v5 .achievement-card.acquired{border-color:rgba(179,152,101,.5)}
+.achievement-card>.achievement-premio{grid-column:2}
+.v5 .achievement-grid{display:block}
+@media (min-width:900px){.v5 #account-progress-root .achievement-grid{display:grid}.v5 #account-progress-root .achievement-card{display:grid;margin:0}}

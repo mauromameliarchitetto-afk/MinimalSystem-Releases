@@ -1,0 +1,97 @@
+/* Stessi colori, font e controlli di Role Makers; inventario e Creazioni hanno spazi distinti. */
+.inventory-page{padding-top:20px!important;}
+.inventory-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:18px;}
+.inventory-heading h2{font:700 24px var(--font-title);margin:0 0 4px;color:var(--testo-primario-dark);}
+.inventory-heading .helper-text{margin:0;font-size:12px;line-height:1.5;max-width:270px;}
+.inventory-count{flex:none;font-size:11px;color:var(--testo-secondario-dark);padding-top:7px;}
+.inventory-filters{display:flex;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--bordo-superficie) transparent;border-bottom:1px solid var(--bordo-superficie);margin-bottom:16px;padding:0 0 1px;}
+.inventory-filter{flex:none;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--testo-secondario-dark);font:600 13px var(--font-body);min-height:44px;padding:8px 0 11px;cursor:pointer;white-space:nowrap;}
+.inventory-filter.active{color:var(--fisico-forte);border-bottom-color:var(--fisico-forte);}
+.inventory-filter:focus-visible,.inventory-tile:focus-visible{outline:2px solid var(--fisico-forte);outline-offset:3px;}
+.inventory-search{display:flex;align-items:center;gap:8px;border:1px solid var(--bordo-superficie);background:var(--superficie-dark-2,#1f2227);border-radius:8px;padding:0 12px;margin-bottom:18px;}
+.inventory-search>span{font-size:25px;color:var(--testo-secondario-dark);}
+.inventory-search input{min-width:0;width:100%;height:42px;border:0!important;box-shadow:none!important;background:transparent!important;padding:8px 0!important;font:400 13px var(--font-body);}
+.inventory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:12px 8px;align-items:start;}
+.inventory-tile{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;background:none;border:0;color:var(--testo-primario-dark);padding:0;cursor:pointer;}
+.inventory-art{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;width:100%;max-width:118px;border-radius:8px;border:1px solid var(--bordo-superficie);background:radial-gradient(ellipse at 50% 85%,#343b404a,transparent 80%),#1a1d21;transition:background .15s,border-color .15s;}
+.inventory-art>img,.inventory-art>svg{width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 5px 5px #0008);}
+.inventory-special .inventory-art{border-color:#9e783d;background:radial-gradient(ellipse at 50% 60%,#59421d66,transparent 85%),#201e1a;}
+.inventory-tile:hover .inventory-art,.inventory-tile:focus-visible .inventory-art{border-color:var(--fisico-forte);background-color:#292722;}
+.inventory-tile-name{font-size:10px;line-height:1.3;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:112px;min-height:26px;}
+.inventory-prize{position:absolute;left:5px;top:3px;color:#dbb976;font-size:13px;}
+.inventory-quantity{position:absolute;right:5px;bottom:3px;font-size:13px;font-weight:700;text-shadow:0 1px 3px #000;}
+.inventory-sync{font-size:10px!important;margin-top:24px!important;color:var(--testo-secondario-dark);}
+.inventory-empty{padding:48px 14px;text-align:center;color:var(--testo-secondario-dark);font-size:13px;line-height:1.6;}
+.inventory-empty strong{color:var(--testo-primario-dark);font-size:15px;}
+.inventory-details{padding:0;border:1px solid var(--bordo-superficie);border-top:3px solid var(--fisico-forte);border-radius:12px;background:#1d2025;color:var(--testo-primario-dark);width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 48px);margin:auto 24px auto auto;box-shadow:0 16px 72px #000b;}
+.inventory-details::backdrop{background:#080b0e99;backdrop-filter:blur(2px);}
+#inventory-detail-body{display:flex;flex-direction:column;max-height:calc(100dvh - 54px);}
+.inventory-detail-head{position:relative;display:flex;align-items:center;gap:14px;padding:20px 64px 18px 20px;border-bottom:1px solid var(--bordo-superficie);flex:none;}
+.inventory-detail-art{width:84px;height:84px;flex:none;display:flex;align-items:center;justify-content:center;}
+.inventory-detail-art img,.inventory-detail-art svg{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px #0008);}
+.inventory-type{font-size:11px;color:var(--testo-secondario-dark);}
+.inventory-detail-head h2{font:700 25px/1.05 var(--font-title);margin:6px 0 8px;overflow-wrap:anywhere;}
+.inventory-detail-head>div:nth-child(2){min-width:0;}
+.inventory-unique{font-size:10px;color:#d1b47a;}
+.inventory-detail-close{position:absolute;right:9px;top:9px;font-size:22px;}
+.inventory-detail-scroll{padding:18px 20px;overflow:auto;min-height:0;overscroll-behavior:contain;}
+.inventory-effect{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #8c683f77;border-radius:8px;background:#c18f3612;margin-bottom:18px;}
+.inventory-effect>span{color:#d5b475;font-size:25px;}
+.inventory-effect b{display:block;font-size:15px;}
+.inventory-effect div>span{display:block;font-size:11px;color:var(--testo-secondario-dark);margin-top:4px;}
+.inventory-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin:0 0 20px;padding:0 0 20px;border-bottom:1px solid var(--bordo-superficie);}
+.inventory-stat-grid dt{font-size:10px;color:var(--testo-secondario-dark);margin-bottom:4px;}
+.inventory-stat-grid dd{font-size:14px;font-weight:600;margin:0;}
+.inventory-description{font-size:12px;line-height:1.7;color:var(--testo-secondario-dark-2,#bfc5cd);}
+.inventory-description p{margin:0 0 13px;}
+.inventory-description p:last-child{font-style:italic;}
+.inventory-conditions{border-top:1px solid var(--bordo-superficie);margin-top:18px;padding-top:12px;font-size:11px;line-height:1.6;color:var(--testo-secondario-dark);}
+.inventory-conditions summary{cursor:pointer;color:var(--testo-primario-dark);}
+.inventory-location{font-size:10px;color:var(--testo-secondario-dark);margin:18px 0 0;}
+.inventory-text-action{display:block;border:0;background:none;padding:9px 0;min-height:44px;color:var(--testo-secondario-dark);font:500 12px var(--font-body);cursor:pointer;}
+.inventory-text-action:hover{color:var(--fisico-forte);}
+.inventory-bonuses{font-size:12px;line-height:1.7;padding-left:18px;margin:0 0 16px;color:var(--testo-primario-dark);}
+.inventory-detail-actions{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px;border-top:1px solid var(--bordo-superficie);flex:none;}
+.inventory-detail-actions .btn{flex:1;min-width:110px;}
+@media(min-width:800px){.inventory-page{max-width:1050px;width:100%;margin:0 auto;}.inventory-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:20px 14px;}.inventory-heading h2{font-size:28px;}.inventory-heading .helper-text{max-width:none;}.inventory-tile-name{font-size:12px;min-height:32px;}.inventory-filters{gap:28px;}.inventory-filter{font-size:14px;}}
+@media(max-width:599px){.inventory-details{width:100%;max-width:100%;max-height:91dvh;margin:auto 0 0;border-radius:16px 16px 0 0;border-left:0;border-right:0;border-bottom:0;}#inventory-detail-body{max-height:90dvh;}.inventory-detail-head{padding:16px 64px 14px 16px;gap:10px;}.inventory-detail-art{width:68px;height:68px;}.inventory-detail-head h2{font-size:23px;}.inventory-detail-scroll{padding:16px;}.inventory-detail-actions{padding:12px 16px calc(12px + env(safe-area-inset-bottom));}.inventory-heading{margin-bottom:12px;}}
+
+/* Revisione v4 (autore, 1/12/2026): celle da 48 px con icone da 34 px, filtri a chip
+   (condivisi con Traguardi e Creazioni) e dettaglio sempre visibile nel Sacchetto. */
+.inventory-page{padding-top:14px!important;}
+.inventory-heading{margin-bottom:12px;align-items:center;}
+.inventory-heading h2{font-size:22px;font-weight:600;}
+.inventory-count{padding:3px 8px;border:1px solid var(--bordo-scuro);border-radius:6px;font-size:11.5px;color:var(--testo-secondario-dark-2);}
+.inventory-filters{gap:6px;border-bottom:0;margin-bottom:10px;padding:0 0 2px;}
+.inventory-filter{min-height:36px;padding:6px 11px;border:1px solid var(--bordo-scuro);border-radius:6px;font:500 12.5px var(--font-body);color:var(--testo-secondario-dark-2);}
+.inventory-filter.active{color:var(--testo-primario-dark);background:#29291F;border-color:rgba(201,162,39,.5);}
+.inventory-search{margin-bottom:12px;background:var(--antracite-1);border-color:var(--bordo-scuro);border-radius:var(--radius-sm);}
+.inventory-search>span{font-size:20px;}
+.inventory-search input{height:40px;font-size:14px;}
+.inventory-layout{display:grid;gap:14px;align-items:start;}
+@media (min-width:900px){.inventory-layout{grid-template-columns:minmax(0,1fr) minmax(360px,420px);}}
+.inventory-grid{grid-template-columns:repeat(auto-fill,48px);gap:8px;}
+.inventory-tile{width:48px;gap:0;}
+.inventory-art{width:48px;height:48px;max-width:none;border-radius:6px;border-color:var(--bordo-scuro);background:radial-gradient(ellipse at 50% 85%,#343b404a,transparent 80%),var(--antracite-1);}
+.inventory-art>img,.inventory-art>svg{width:34px;height:34px;filter:drop-shadow(0 2px 3px #0008);}
+/* il nome resta nell'aria-label e nel title della cella; si legge per intero nel dettaglio */
+.inventory-tile-name{display:none;}
+.inventory-prize{left:2px;top:0;font-size:10px;}
+.inventory-quantity{right:3px;bottom:0;font-size:11px;}
+.inventory-tile.is-selected .inventory-art{border-color:var(--oro-v4);box-shadow:0 0 0 1px var(--oro-v4);background-color:#29291F;}
+.inventory-sync{margin-top:14px!important;}
+.inventory-details.inventory-inline{position:static;inset:auto;margin:0;width:auto;max-width:none;max-height:none;box-shadow:none;border:1px solid var(--bordo-pannello-v4);border-radius:var(--radius);background:var(--pannello-v4);}
+.inventory-inline #inventory-detail-body{max-height:none;}
+.inventory-inline .inventory-detail-close,.inventory-inline [data-item-action="chiudi"]{display:none;}
+.inventory-inline .inventory-detail-scroll{overflow:visible;}
+.inventory-detail-head{gap:12px;padding:14px 50px 12px 14px;}
+.inventory-inline .inventory-detail-head{padding-right:14px;}
+.inventory-detail-art{width:56px;height:56px;}
+.inventory-detail-head h2{font-size:22px;font-weight:600;margin:3px 0 4px;}
+.inventory-detail-scroll{padding:12px 14px;}
+.inventory-effect{padding:9px 11px;margin-bottom:12px;border-color:rgba(179,152,101,.45);}
+.inventory-effect b{font-size:13.5px;}
+.inventory-stat-grid{gap:10px;margin-bottom:12px;padding-bottom:12px;}
+.inventory-stat-grid dt{font-size:11px;}
+.inventory-description{font-size:13px;line-height:1.6;}
+.inventory-description p{margin:0 0 9px;}

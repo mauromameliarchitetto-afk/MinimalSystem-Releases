@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partecipa a Role Makers</title>
+<meta name="description" content="Entra nel team di Role Makers: aiuta a far crescere l’app con storie, disegni, codice, traduzioni e idee.">
+<meta name="theme-color" content="#14161A">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+:root{color-scheme:dark;--fondo:#14161A;--piano:#1E2126;--filo:#3A3F48;--testo:#F2F1ED;--tenue:#C7CAD1;--arancio:#FF7A33;--ciano:#33D6E8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--testo);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rajdhani,Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,64px);font-weight:700}
+h2{font-size:clamp(30px,3.6vw,42px);font-weight:700}
+h3{font-size:24px;font-weight:600}
+p{margin:0;max-width:62ch;color:var(--tenue)}
+a{color:var(--ciano);text-underline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--ciano);outline-offset:3px;border-radius:6px}
+.fascia{padding:clamp(48px,7vw,96px) max(5vw,20px)}
+.dentro{max-width:1120px;margin:0 auto}
+.testata{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1120px;width:calc(100% - 2*max(5vw,20px));margin:0 auto;padding:16px 0}
+.marchio{display:flex;align-items:center;gap:12px;color:var(--testo);text-decoration:none;font:700 22px Rajdhani,sans-serif}
+.testata>a:last-child{padding:10px 0}
+.pulsanti{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.p{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--filo);color:var(--testo)}
+.p:hover{border-color:var(--tenue)}
+.p.forte{background:var(--arancio);border-color:var(--arancio);color:#14161A}
+.p.forte:hover{background:#FF9155}
+
+.apertura{padding:clamp(20px,3vw,40px) max(5vw,20px) 0;overflow:hidden;background:radial-gradient(50% 55% at 84% 70%,#4a2413 0,transparent 100%),radial-gradient(45% 48% at 58% 50%,#0f3a46 0,transparent 100%)}
+.apertura .dentro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.apertura p{font-size:19px;margin-top:20px}
+.scena{position:relative;height:clamp(430px,50vw,600px)}
+.scena img{position:absolute;width:min(62%,290px);border-radius:26px;border:6px solid #050607;box-shadow:0 24px 60px #000a}
+.scena img:first-child{left:0;top:90px}
+.scena img:last-child{right:0;top:20px}
+
+.mostra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
+.mostra h3{margin-bottom:8px}
+.chiaro{background:#EDEBE4;color:#14161A}
+.chiaro p{color:#3B3F46}
+.sotto{margin-top:16px}
+.p.scuro{background:#14161A;border-color:#14161A;color:#F2F1ED}
+.p.scuro:hover{background:#2C313A}
+.passi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin:36px 0 0;padding:0 0 0 1.2em}
+.passi li{padding-left:6px}
+.passi li::marker{color:var(--arancio);font:700 24px Rajdhani,sans-serif}
+.passi p{margin-top:8px}
+.nota{margin-top:36px}
+.ruoli{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid #14161A}
+.ruoli li{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:8px 32px;align-items:center;padding:20px 0;border-bottom:1px solid #B9B5A8}
+.invito{background:var(--piano)}
+.invito .dentro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:40px;align-items:center}
+.invito p{margin-top:16px}
+.indirizzo{font-size:clamp(18px,2.4vw,24px);font-weight:600;overflow-wrap:anywhere}
+footer{padding:28px max(5vw,20px) 44px;font-size:15px}
+footer .dentro{display:flex;flex-wrap:wrap;gap:4px 24px}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--tenue)}
+@media(max-width:820px){
+  .apertura .dentro,.invito .dentro{grid-template-columns:minmax(0,1fr)}
+  .scena{height:420px;max-width:440px;width:100%;margin:0 auto}
+  .mostra,.passi{grid-template-columns:minmax(0,1fr)}
+  .ruoli li{grid-template-columns:minmax(0,1fr)}
+  .invito img{max-width:220px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="testata">
+  <a class="marchio" href="./"><img src="icons/icon-192.png" width="36" height="36" alt="">Role Makers</a>
+  <a href="./">Entra nell’app</a>
+</header>
+
+<main>
+<section class="apertura"><div class="dentro">
+  <div>
+    <h1>Aiutaci a far crescere Role Makers</h1>
+    <p>È un’app per giocare di ruolo: crei il personaggio, entri in una storia e combatti su una mappa 3D. Se ti piace l’idea, entra nel team e dacci una mano a svilupparla.</p>
+    <div class="pulsanti"><a class="p forte" href="#come">Entra nel team</a><a class="p" href="./">Prova l’app</a></div>
+  </div>
+  <div class="scena">
+    <img src="partecipa-img/personaggio.webp" width="660" height="1386" alt="Scheda del Cacciatore, uno dei personaggi pronti">
+    <img src="partecipa-img/scontro.webp" width="660" height="1434" alt="Uno scontro sulla mappa 3D a caselle esagonali">
+  </div>
+</div></section>
+
+<section class="fascia"><div class="dentro">
+  <h2>Che cosa c’è già</h2>
+  <div class="mostra">
+    <div><h3>Un tavolo online</h3><p>Un Narratore crea la storia, invita i giocatori e guida gli scontri. Ognuno gioca dal proprio telefono.</p></div>
+    <div><h3>Avventure in solitaria</h3><p>Per giocare anche quando il gruppo non c’è, con scelte, prove e combattimenti.</p></div>
+    <div><h3>Strumenti per creare</h3><p>Un editor di mappe 3D e un Emporio di personaggi, armi e armature, da usare e condividere.</p></div>
+  </div>
+  <div class="pulsanti">
+    <a class="p" href="https://play.google.com/store/apps/details?id=it.rolemakers.app">Google Play</a>
+    <a class="p" href="https://apps.apple.com/it/app/role-makers/id6825934268">App Store</a>
+  </div>
+</div></section>
+
+<section class="fascia chiaro" id="come"><div class="dentro">
+  <h2>Dai una mano con qualcosa creato da te</h2>
+  <p class="sotto">Una storia, un disegno, un modello 3D, un pezzo di codice: materiale che possa entrare nell’app.</p>
+  <ul class="ruoli">
+    <li><h3>Storie</h3><p>Avventure, personaggi e dialoghi.</p></li>
+    <li><h3>Grafica e 3D</h3><p>Illustrazioni, icone, personaggi, oggetti e ambienti.</p></li>
+    <li><h3>Codice</h3><p>Nuove funzioni, correzioni e miglioramenti.</p></li>
+    <li><h3>Traduzioni</h3><p>I testi dell’app e delle storie in altre lingue.</p></li>
+    <li><h3>Idee e prove di gioco</h3><p>Che cosa non funziona, che cosa manca, che cosa ti piacerebbe trovare.</p></li>
+  </ul>
+  <div class="pulsanti"><a class="p scuro" data-email href="#scrivici">Voglio creare qualcosa</a></div>
+</div></section>
+
+<section class="fascia"><div class="dentro">
+  <h2>Che cosa succede a ciò che crei</h2>
+  <ol class="passi">
+    <li><h3>Ci scrivi la tua idea</h3><p>Bastano poche righe. Non devi prendere impegni.</p></li>
+    <li><h3>Ti diamo le indicazioni</h3><p>Ti spieghiamo come preparare e mandare il materiale, così possiamo provarlo nell’app.</p></li>
+    <li><h3>Lo valutiamo</h3><p>Possiamo inserirlo nell’app, chiederti qualche modifica oppure non usarlo. In ogni caso te lo diciamo.</p></li>
+  </ol>
+  <p class="nota">Partecipare è libero e gratuito: dai quello che vuoi, quando vuoi. Manda solo materiale tuo o che hai il diritto di condividere.</p>
+</div></section>
+
+<section class="fascia invito" id="scrivici"><div class="dentro">
+  <div>
+    <h2>Scrivici</h2>
+    <p>Dicci come ti piacerebbe dare una mano. Se hai già qualcosa da farci vedere, aggiungi un collegamento.</p>
+    <p class="indirizzo"><a data-email href="mailto:rolemakers.it@gmail.com">rolemakers.it@gmail.com</a></p>
+    <div class="pulsanti"><a class="p forte" data-email href="mailto:rolemakers.it@gmail.com">Scrivi un’email</a></div>
+    <p style="font-size:15px">Useremo i tuoi dati solo per risponderti e per gestire ciò che ci mandi. <a href="privacy.html">Informativa sulla privacy</a></p>
+  </div>
+  <img src="partecipa-img/emblema.webp" width="640" height="600" alt="Emblema di Role Makers: due dadi a venti facce, acqua e fuoco">
+</div></section>
+</main>
+
+<footer><div class="dentro">
+  <a href="./">Entra nell’app</a><a href="privacy.html">Privacy</a><a href="termini.html">Termini</a>
+</div></footer>
+
+<script>
+// i collegamenti aprono l'email già compilata; senza JavaScript restano l'indirizzo e la sezione Scrivici
+for (const a of document.querySelectorAll('[data-email]')) {
+  a.href = 'mailto:rolemakers.it@gmail.com?subject=' + encodeURIComponent('Voglio entrare nel team di Role Makers')
+    + '&body=' + encodeURIComponent('Ciao,\nvorrei dare una mano a Role Makers.\n\nCome mi chiamo:\nChe cosa vorrei creare:\nLa mia idea:\n');
+}
+</script>
+</body>
+</html>
